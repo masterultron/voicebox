@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+
+  --color-accent: #d9622b;
+  --color-accent-dark: #ac431a;
+  --color-canvas: #faf5ee;
+  --color-ink: #1f1a17;
+  --color-muted: #73685e;
+  --color-line: #e8e0d6;
+  --color-warm-line: #cdbba8;
+  --color-soft-orange: #fceddf;
+  --color-sage: #748367;
+  --color-sage-dark: #46603d;
+  --color-sage-light: #f0f4ea;
+  --color-sage-border: #d5dfca;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes captionFade {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.caption-enter {
+  animation: captionFade 220ms ease-out;
+}
