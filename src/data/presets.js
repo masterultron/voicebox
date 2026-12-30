@@ -1,0 +1,257 @@
+export const VERTICALS = [
+  { id: 'cafe', label: 'Café & Bakery', icon: 'Coffee' },
+  { id: 'salon', label: 'Salon & Skincare', icon: 'Sparkles' },
+  { id: 'retail', label: 'Retail & Fashion', icon: 'ShoppingBag' },
+  { id: 'clinic', label: 'Clinic & Wellness', icon: 'HeartHandshake' },
+  { id: 'services', label: 'Local Services & Trades', icon: 'Wrench' },
+  { id: 'other', label: 'Other Small Business', icon: 'Store' },
+];
+
+export const VISUAL_STYLES = [
+  {
+    id: 'warm-editorial',
+    name: 'Warm editorial',
+    shortDesc: 'Soft daylight, tactile textures, calm storytelling.',
+    bestFor: 'Cafés, bakeries, boutiques, homeware, hospitality',
+    composition: '45° hero angle with breathing room around the subject',
+    lighting: 'Natural window light, soft shadows, no harsh flash',
+    props: 'Linen cloth, ceramic dish, raw ingredients, or natural surface',
+    phoneTips: [
+      'Shoot near a window at 2x zoom to avoid lens distortion',
+      'Tap the subject and drag exposure down slightly for rich tones',
+      'Keep background uncluttered with 25% negative space',
+    ],
+    accentBg: '#F6E8D8',
+  },
+  {
+    id: 'clean-product',
+    name: 'Clean product studio',
+    shortDesc: 'Crisp hero focus on neutral surfaces, zero clutter.',
+    bestFor: 'Retail, skincare, jewelry, packaged goods, e-commerce',
+    composition: 'Centered hero shot or clean 4:5 overhead flat-lay',
+    lighting: 'Diffused side daylight with white paper bounce on the shadow side',
+    props: 'Matte stone, neutral fabric, or subtle brand packaging only',
+    phoneTips: [
+      'Wipe the camera lens and shoot 4:5 vertical for Instagram feed',
+      'Keep brand label square and readable toward the camera',
+      'Remove every stray object outside the hero item',
+    ],
+    accentBg: '#EFECE6',
+  },
+  {
+    id: 'bts-raw',
+    name: 'Behind-the-scenes raw',
+    shortDesc: 'Real hands at work, craft in motion, authentic energy.',
+    bestFor: 'Salons, kitchens, workshops, makers, service teams',
+    composition: 'Over-the-shoulder action frame or close-up of hands working',
+    lighting: 'Authentic workspace lighting; embrace candid movement',
+    props: 'Tools of the trade in active use — nothing over-staged',
+    phoneTips: [
+      'Use burst mode mid-action (pouring, styling, packing, crafting)',
+      'Shoot slightly wider so the workspace context tells the story',
+      'Skip heavy filters so the real texture stays honest',
+    ],
+    accentBg: '#F3E5DC',
+  },
+  {
+    id: 'human-moment',
+    name: 'Customer & human moment',
+    shortDesc: 'Warm portraits, real smiles, neighbourhood connection.',
+    bestFor: 'Clinics, studios, local shops, community-driven SMEs',
+    composition: 'Eye-level waist-up candid portrait or friendly handoff',
+    lighting: 'Soft frontal daylight near a doorway or bright storefront',
+    props: 'The finished product or service moment in natural hands',
+    phoneTips: [
+      'Always ask permission before snapping a customer or team member',
+      'Use portrait mode lightly so the background softens naturally',
+      'Capture genuine conversation rather than stiff posed stares',
+    ],
+    accentBg: '#EAF0E4',
+  },
+  {
+    id: 'proof-transform',
+    name: 'Before & after / proof',
+    shortDesc: 'Matched framing that shows undeniable real results.',
+    bestFor: 'Salons, cleaning, solar, tailoring, repairs, renovations',
+    composition: '2-slide carousel or split frame from the exact same camera spot',
+    lighting: 'Identical lighting and angle in both shots for fair proof',
+    props: 'None — let the visible transformation carry the post',
+    phoneTips: [
+      'Take the "before" shot before starting work and note your stance',
+      'Match camera height and distance exactly for the "after" shot',
+      'Pair with honest facts — no exaggerated promises',
+    ],
+    accentBg: '#EAE7E1',
+  },
+  {
+    id: 'bold-graphic',
+    name: 'Bold promo / info card',
+    shortDesc: 'Scannable brand typography card when no photo is needed.',
+    bestFor: 'Hours, FAQs, seasonal offers, booking slots, announcements',
+    composition: 'Clean typographic card: 1 short headline + 1 subline in brand colors',
+    lighting: 'Digital card layout using your brand palette & Newsreader/DM Sans',
+    props: 'No camera needed — keep card text under 12 words',
+    phoneTips: [
+      'Keep the graphic to one clear headline; put details in the caption',
+      'Use high contrast between background and text for mobile readability',
+      'Include your handle or location subtly at the bottom edge',
+    ],
+    accentBg: '#FCECDD',
+  },
+];
+
+export const DEFAULT_GUARDRAILS = [
+  'No made-up discounts',
+  'No exaggerated or health claims',
+  'No competitor mentions',
+  'Respect local occasions and customs',
+];
+
+export const SHOOTING_CONSTRAINTS = [
+  'Phone camera only',
+  'No staff faces',
+  'Indoor lighting mostly',
+  'Quick 2-minute setups',
+  'Arabic + English friendly',
+];
+
+export const CONTENT_PILLARS = [
+  { id: 'spotlight', label: 'Hero spotlight', color: 'accent' },
+  { id: 'bts', label: 'Behind the scenes', color: 'ink' },
+  { id: 'social_proof', label: 'Customer & proof', color: 'sage' },
+  { id: 'local', label: 'Local & seasonal', color: 'accent' },
+  { id: 'promo', label: 'Offer & booking', color: 'ink' },
+];
+
+export const DEMO_PRESETS = {
+  cafe: {
+    name: 'Corner Cup Café',
+    handle: 'cornercupcafe',
+    website: 'cornercupcafe.com',
+    vertical: 'cafe',
+    tagline: 'A little cup of good',
+    offerings: 'Spiced date latte, fresh pistachio buns, slow-roasted house espresso, iced cardamom cold brew',
+    targetAudience: 'Neighbourhood regulars, remote workers, and evening coffee catch-ups',
+    primaryCta: 'Pop in for a cup',
+    monthlyPriorities: 'Launch the new spiced date latte, highlight late evening hours, weekend pastry drops',
+    sampleCaptions:
+      'Date season is here. Fresh batch out of the oven before 9am. Pull up a chair, we saved you a corner.',
+    pdfName: 'Corner Cup Café brand guidelines.pdf',
+    preferredStyles: ['warm-editorial', 'bts-raw', 'human-moment'],
+    brandColors: ['#D9622B', '#FAF5EE', '#1F1A17'],
+    constraints: ['Phone camera only', 'Quick 2-minute setups'],
+    locations: [
+      {
+        name: 'Dubai',
+        language: 'English + Arabic',
+        words: 'yalla, habibi',
+        care: 'Be thoughtful around Ramadan and local traditions.',
+      },
+      {
+        name: 'Manama',
+        language: 'English + Arabic',
+        words: 'hala',
+        care: 'Respect religious occasions and local customs.',
+      },
+      {
+        name: 'London',
+        language: 'British English',
+        words: 'cheers, proper, pop in for a brew',
+        care: 'Keep local references natural, never stereotyped.',
+      },
+    ],
+  },
+  salon: {
+    name: 'Glow Studio',
+    handle: 'glowstudio.skin',
+    website: 'glowstudio.ae',
+    vertical: 'salon',
+    tagline: 'Calm skin, zero rush',
+    offerings: '30-minute hydra-barrier facial, bridal skin prep, brow lamination, gentle enzyme peel',
+    targetAudience: 'Busy professionals looking for lunch-hour skin resets without harsh downtime',
+    primaryCta: 'Book your slot via link in bio',
+    monthlyPriorities: 'Fill Tuesday-Wednesday midday slots, promote bridal prep packages, share real texture results',
+    sampleCaptions:
+      'Dry AC air is no joke. Thirty minutes, zero redness, straight back to your afternoon. Quiet studio, gentle hands.',
+    pdfName: 'Glow Studio voice & care guide.pdf',
+    preferredStyles: ['clean-product', 'bts-raw', 'proof-transform'],
+    brandColors: ['#748367', '#FAF5EE', '#1F1A17'],
+    constraints: ['Phone camera only', 'Indoor lighting mostly'],
+    locations: [
+      {
+        name: 'Dubai',
+        language: 'English + Arabic',
+        words: 'yalla, marhaba',
+        care: 'Keep skincare claims realistic; respect modest privacy preferences.',
+      },
+      {
+        name: 'Abu Dhabi',
+        language: 'English + Arabic',
+        words: 'hala, ahlan',
+        care: 'Mention ladies-only private rooms respectfully when relevant.',
+      },
+    ],
+  },
+  retail: {
+    name: 'Khayyr Modest Studio',
+    handle: 'khayyrstudio',
+    website: 'khayyrstudio.com',
+    vertical: 'retail',
+    tagline: 'Everyday drape, made to last',
+    offerings: 'Breathable linen jilbabs, matching silk undercaps, travel prayer sets, Eid capsule abayas',
+    targetAudience: 'Women seeking breathable, thoughtfully stitched modest wear for work, travel, and family gatherings',
+    primaryCta: 'DM us your height for sizing or tap the shop link',
+    monthlyPriorities: 'Restock olive & sand linen sets, share fabric movement videos, highlight fast nationwide delivery',
+    sampleCaptions:
+      'Light enough for 38°C, opaque enough for peace of mind. Olive linen is back on the rack — stitched in small batches.',
+    pdfName: 'Khayyr brand tone & sizing guide.pdf',
+    preferredStyles: ['warm-editorial', 'clean-product', 'bts-raw'],
+    brandColors: ['#AC431A', '#FAF5EE', '#46603D'],
+    constraints: ['Phone camera only', 'No staff faces'],
+    locations: [
+      {
+        name: 'Lagos',
+        language: 'English',
+        words: 'abeg, sharp-sharp, lovely',
+        care: 'Be clear on Island vs Mainland delivery timelines.',
+      },
+      {
+        name: 'London',
+        language: 'British English',
+        words: 'proper, lovely, pop us a message',
+        care: 'Keep UK shipping cut-offs transparent.',
+      },
+    ],
+  },
+  services: {
+    name: 'Kaduna Solar Works',
+    handle: 'kadunasolarworks',
+    website: 'kadunasolarworks.ng',
+    vertical: 'services',
+    tagline: 'Quiet power that actually holds',
+    offerings: '5kVA hybrid inverter installs, lithium battery upgrades, shop & office solar sizing, annual panel maintenance',
+    targetAudience: 'Homeowners and small shop owners tired of generator noise and fuel bills',
+    primaryCta: 'Send us your appliance list on WhatsApp for a clear quote',
+    monthlyPriorities: 'Show real customer installs, explain lithium vs tubular batteries simply, book dry-season maintenance checks',
+    sampleCaptions:
+      'Another quiet evening without a generator humming outside. Clean wiring, neat battery rack, honest sizing from day one.',
+    pdfName: 'Kaduna Solar service standards.pdf',
+    preferredStyles: ['proof-transform', 'bts-raw', 'bold-graphic'],
+    brandColors: ['#D9622B', '#1F1A17', '#F0F4EA'],
+    constraints: ['Phone camera only', 'Quick 2-minute setups'],
+    locations: [
+      {
+        name: 'Kaduna',
+        language: 'English + Hausa',
+        words: 'sannu, nagode',
+        care: 'Never promise "100% free power forever"; give honest load expectations.',
+      },
+      {
+        name: 'Abuja',
+        language: 'English',
+        words: 'no wahala, sharp',
+        care: 'Highlight warranty terms clearly without hype.',
+      },
+    ],
+  },
+};
