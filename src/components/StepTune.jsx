@@ -9,9 +9,10 @@ import {
 } from 'lucide-react';
 import { DEFAULT_GUARDRAILS, SHOOTING_CONSTRAINTS, VISUAL_STYLES } from '../data/presets';
 import { generateCaptionParts, generateVisualBrief, splitList } from '../lib/brandBrain';
+import PhoneMockup3D from './PhoneMockup3D';
 
 const PRIMARY_BTN =
-  'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark';
+  'btn-3d inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold text-white';
 
 function Segmented({ label, options, value, onChange }) {
   return (
@@ -137,82 +138,27 @@ export default function StepTune({
         ))}
       </div>
 
-      <div className="grid items-start gap-7 lg:grid-cols-[1.05fr_1fr]">
-        {/* Left sticky Instagram preview */}
-        <div className="lg:sticky lg:top-6">
-          <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-            <div className="flex items-center gap-3 p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-soft-orange font-display text-lg text-accent-dark">
-                {initials}.
-              </span>
-              <div className="flex-1">
-                <div className="text-sm font-semibold">{business.handle || 'yourbusiness'}</div>
-                <div className="text-xs text-muted">
-                  {activeLoc?.name} · {business.tagline || 'Your neighbourhood favourite'}
-                </div>
-              </div>
-              <span className="text-xs text-muted">•••</span>
-            </div>
-
-            {/* Paired picture style preview card */}
-            <div
-              className="flex min-h-[210px] flex-col justify-between border-y border-line p-6"
-              style={{ backgroundColor: previewBrief.accentBg || '#F6E8D8' }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-accent-dark">
-                  <Camera size={13} />
-                  Suggested style: {previewBrief.styleName}
-                </span>
-                <span className="rounded-full bg-white/75 px-2.5 py-1 text-[11px] font-medium text-muted">
-                  Tallies with caption
-                </span>
-              </div>
-              <div className="my-4">
-                <div className="font-display text-2xl leading-snug text-ink">{heroItem}</div>
-                <p className="mt-2 text-sm leading-6 text-ink/80">{previewBrief.shotDirection}</p>
-              </div>
-              <div className="flex flex-wrap gap-2 text-xs text-muted">
-                <span className="rounded-md bg-white/75 px-2.5 py-1">{previewBrief.lighting}</span>
-                <span className="rounded-md bg-white/75 px-2.5 py-1">{previewBrief.composition}</span>
-              </div>
-            </div>
-
-            <div className="px-6 pb-6 pt-4">
-              <div className="mb-3 text-sm font-semibold">{business.handle || 'yourbusiness'}</div>
-
-              <div
-                key={captionParts.join('')}
-                className="caption-enter min-h-[110px] text-base leading-8"
-              >
-                {captionParts.map((phrase, idx) => (
-                  <span key={idx}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectPhrase(phrase, idx)}
-                      aria-label={`Give feedback on: ${phrase}`}
-                      className={`cursor-pointer rounded px-0.5 text-left transition hover:bg-soft-orange ${
-                        likedPhrases.includes(phrase) ? 'bg-sage-light' : ''
-                      }`}
-                    >
-                      {phrase}
-                    </button>{' '}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 border-t border-line pt-4 text-xs text-muted">
-                <Sparkles size={15} className="text-accent-dark" />
-                <span>Tap any phrase. Teach us what feels like you.</span>
-              </div>
-            </div>
-          </section>
+      <div className="grid items-start gap-8 lg:grid-cols-[1.02fr_1fr]">
+        {/* Left sticky sculpted 3D iPhone Preview */}
+        <div className="lg:sticky lg:top-24">
+          <PhoneMockup3D
+            initials={initials}
+            handle={business.handle}
+            locationName={activeLoc?.name}
+            tagline={business.tagline}
+            heroItem={heroItem}
+            previewBrief={previewBrief}
+            captionParts={captionParts}
+            likedPhrases={likedPhrases}
+            onSelectPhrase={onSelectPhrase}
+            guardrailCount={voice.guardrails.length}
+          />
         </div>
 
         {/* Right tuning column */}
         <div className="space-y-5">
           {/* Voice tuning */}
-          <section className="rounded-2xl border border-line bg-white p-6 sm:p-7">
+          <section className="card-3d rounded-2xl p-6 sm:p-7">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-2xl">Find your sweet spot</h2>
@@ -271,7 +217,7 @@ export default function StepTune({
           </section>
 
           {/* Visual Identity Profile */}
-          <section className="rounded-2xl border border-line bg-white p-6 sm:p-7">
+          <section className="card-3d rounded-2xl p-6 sm:p-7">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-2xl">Picture styles that fit you</h2>
@@ -335,7 +281,7 @@ export default function StepTune({
           </section>
 
           {/* Guardrails */}
-          <section className="rounded-2xl border border-line bg-white p-6">
+          <section className="card-3d rounded-2xl p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-semibold">A few things we always keep in mind</h2>
               <span className="rounded-full bg-sage-light px-3 py-1 text-xs font-medium text-sage-dark">

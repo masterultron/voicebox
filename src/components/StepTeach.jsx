@@ -15,9 +15,10 @@ import {
 } from 'lucide-react';
 import { DEMO_PRESETS, VERTICALS } from '../data/presets';
 import { extractPdfTextLocally } from '../lib/brandBrain';
+import TiltCard from './TiltCard';
 
 const PRIMARY_BTN =
-  'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50';
+  'btn-3d inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50';
 
 export default function StepTeach({
   business,
@@ -113,7 +114,7 @@ export default function StepTeach({
       </section>
 
       {/* Business Brain Core Intake */}
-      <section aria-label="Business profile" className="rounded-2xl border border-line bg-white p-6 sm:p-7">
+      <section aria-label="Business profile" className="card-3d rounded-2xl p-6 sm:p-7">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-orange text-accent-dark">
@@ -237,7 +238,8 @@ export default function StepTeach({
 
         <div className="grid gap-5 md:grid-cols-3">
           {/* Card 1: Brand guidelines PDF */}
-          <div className="rounded-2xl border border-line bg-white p-6">
+          <TiltCard intensity={6} className="rounded-2xl">
+          <div className="card-3d h-full rounded-2xl p-6">
             <div className="mb-5 flex items-start justify-between">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-orange text-accent-dark">
                 <FileText size={20} />
@@ -287,9 +289,11 @@ export default function StepTeach({
               {!business.pdfName && <span className="text-xs text-muted">PDF · parsed locally</span>}
             </button>
           </div>
+          </TiltCard>
 
           {/* Card 2: Social media & real captions */}
-          <div className="rounded-2xl border border-line bg-white p-6">
+          <TiltCard intensity={6} className="rounded-2xl">
+          <div className="card-3d h-full rounded-2xl p-6">
             <div className="mb-5 flex items-start justify-between">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-orange text-accent-dark">
                 <Instagram size={20} />
@@ -329,9 +333,11 @@ export default function StepTeach({
               className="w-full resize-none rounded-lg border border-line bg-canvas/40 p-2.5 text-xs outline-none focus:border-accent"
             />
           </div>
+          </TiltCard>
 
           {/* Card 3: Website & tagline */}
-          <div className="rounded-2xl border border-line bg-white p-6">
+          <TiltCard intensity={6} className="rounded-2xl">
+          <div className="card-3d h-full rounded-2xl p-6">
             <div className="mb-5 flex items-start justify-between">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-orange text-accent-dark">
                 <Globe size={20} />
@@ -371,6 +377,7 @@ export default function StepTeach({
               className="h-11 w-full rounded-lg border border-line bg-canvas/40 px-3 text-xs outline-none focus:border-accent"
             />
           </div>
+          </TiltCard>
         </div>
       </section>
 
@@ -405,7 +412,7 @@ export default function StepTeach({
 
       {/* What we learned */}
       {learned && (
-        <section className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <section className="card-3d rounded-2xl p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-sage-dark">
@@ -470,7 +477,7 @@ export default function StepTeach({
       )}
 
       {/* Locations */}
-      <section className="rounded-2xl border border-line bg-white p-6 sm:p-7">
+      <section className="card-3d rounded-2xl p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-canvas text-accent-dark">

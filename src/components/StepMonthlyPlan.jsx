@@ -22,7 +22,7 @@ import {
 } from '../lib/brandBrain';
 
 const PRIMARY_BTN =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50';
+  'btn-3d inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50';
 
 const MODE_META = {
   ai_suggested: {
@@ -161,7 +161,7 @@ export default function StepMonthlyPlan({
   return (
     <div className="space-y-8">
       {/* Month & Cadence Toolbar */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5">
+      <section className="card-3d flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-soft-orange text-accent-dark">
             <CalendarIcon size={20} />
@@ -244,10 +244,10 @@ export default function StepMonthlyPlan({
                 key={post.id}
                 type="button"
                 onClick={() => selectPost(post)}
-                className={`flex cursor-pointer flex-col rounded-2xl border p-4 text-left transition ${
+                className={`card-3d flex cursor-pointer flex-col rounded-2xl p-4 text-left hover:-translate-y-1 ${
                   isSelected
-                    ? 'border-accent bg-white shadow-md ring-1 ring-accent/20'
-                    : 'border-line bg-white hover:border-warm-line'
+                    ? '!border-accent ring-2 ring-accent/25'
+                    : 'hover:border-warm-line'
                 }`}
               >
                 <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -297,7 +297,7 @@ export default function StepMonthlyPlan({
 
         {/* Right: Sticky Per-Day Flexible Studio */}
         {selectedPost && (
-          <aside className="rounded-2xl border border-line bg-white p-6 shadow-sm lg:sticky lg:top-6">
+          <aside className="card-3d rounded-2xl p-6 lg:sticky lg:top-24">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-accent-dark">
@@ -558,7 +558,7 @@ export default function StepMonthlyPlan({
       </div>
 
       {/* Brand Voice Summary + Before/After Comparison (Signature Voicebox finish) */}
-      <section className="overflow-hidden rounded-2xl border border-line bg-white">
+      <section className="card-3d overflow-hidden rounded-2xl">
         <div className="flex flex-col gap-5 border-b border-line p-7 sm:flex-row sm:items-center sm:p-8">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-soft-orange font-display text-3xl text-accent-dark">
             {initials}.

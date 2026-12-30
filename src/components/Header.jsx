@@ -4,22 +4,22 @@ const STEPS = ['Teach', 'Tune', 'Monthly plan'];
 
 export default function Header({ step, learned, onNavigate }) {
   return (
-    <header className="border-b border-line bg-canvas">
-      <div className="mx-auto flex min-h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:min-h-24 sm:px-6 lg:px-12">
+    <header className="sticky top-0 z-20 border-b border-line/80 bg-canvas/80 backdrop-blur-xl">
+      <div className="mx-auto flex min-h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-6 lg:px-12">
         <button
           type="button"
           onClick={() => onNavigate(1)}
           aria-label="Voicebox home"
           className="flex cursor-pointer items-center gap-2.5 text-[25px] font-bold tracking-[-1.2px] text-ink sm:text-[27px]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white">
-            <AudioLines size={21} strokeWidth={2} />
+          <span className="btn-3d flex h-9 w-9 items-center justify-center rounded-xl text-white">
+            <AudioLines size={20} strokeWidth={2.2} />
           </span>
           <span>voicebox</span>
           <span className="self-start pt-0.5 text-accent">.</span>
         </button>
 
-        <nav aria-label="Your progress" className="flex items-center gap-2 sm:gap-5">
+        <nav aria-label="Your progress" className="flex items-center gap-2 rounded-full border border-line bg-white/85 px-3 py-1 shadow-sm sm:gap-4 sm:px-4">
           {STEPS.map((label, idx) => {
             const num = idx + 1;
             const disabled = num > 1 && !learned;

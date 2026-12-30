@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Header from './components/Header';
+import VoiceboxStage3D from './components/VoiceboxStage3D';
 import StepTeach from './components/StepTeach';
 import StepTune from './components/StepTune';
 import StepMonthlyPlan from './components/StepMonthlyPlan';
@@ -257,7 +258,18 @@ export default function App() {
     <div className="min-h-screen bg-canvas text-ink">
       <Header step={step} learned={learned} onNavigate={navigate} />
 
-      <main className="mx-auto max-w-[1200px] px-5 pb-16 pt-10 sm:px-6 lg:px-10 lg:pt-12">
+      <main className="mx-auto max-w-[1200px] px-5 pb-16 pt-8 sm:px-6 lg:px-10 lg:pt-10">
+        {/* Live Interactive 3D Three.js Brand Brain Stage */}
+        <VoiceboxStage3D
+          step={step}
+          businessName={business.name}
+          energy={voice.energy}
+          learned={learned}
+          locationsCount={locations.length}
+          stylesCount={visual.preferredStyles.length}
+          postsCount={calendar?.posts?.length || postsPerWeek * 4}
+        />
+
         {/* Step Heading */}
         <div className="mb-9 flex items-end justify-between gap-4">
           <div>

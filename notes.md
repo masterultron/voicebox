@@ -32,3 +32,10 @@ Step-by-step log of every task, architecture decision, and code module written f
 - `src/components/StepTune.jsx`: Step 2 Voice & Visual Identity Studio — location switcher, sticky Instagram preview pairing suggested picture style with interactive tap-a-phrase caption (`Not me` / `More like this`), tone controls, 6-style visual selector, shooting constraints, and guardrails.
 - `src/components/StepMonthlyPlan.jsx`: Step 3 Flexible Monthly Calendar & Per-Day Studio — month switcher, cadence control (`3×/wk`, `4×/wk`, `5×/wk`), CSV + `.ics` export, interactive monthly post grid, and Per-Day Studio with 3 modes (`AI suggest`, `My idea` updating caption + picture style for that day only, `My content` uploading an image and locking the visual to adapt caption only), plus Voicebox's Before/After AI comparison card.
 - `src/App.jsx` & `src/main.jsx`: Full state orchestration with `localStorage` persistence, phrase feedback modal, brand learning edit modal, and toast notifications.
+
+## 5. Immersive Live 3D UI Upgrade
+- Installed `three` for real-time 60fps WebGL 3D rendering.
+- `src/components/VoiceboxStage3D.jsx`: Built an interactive Three.js WebGL 3D Brand Brain stage with a glossy terracotta icosahedron crystal core, geodesic wireframe shell, 3 orbiting metallic rings, 6 animated 3D Voicebox soundwave pillars, 180 floating golden particles, cursor-reactive 3D camera parallax, and live HUD telemetry chips that react to tone energy (`Playful` / `Balanced` / `Calm`), active step, locations, picture styles, and monthly post count.
+- `src/components/TiltCard.jsx`: Built a pointer-reactive CSS 3D spatial tilt card with dynamic radial specular glare.
+- `src/components/PhoneMockup3D.jsx`: Replaced the flat Step 2 preview with a sculpted 3D metallic iPhone device mockup (Dynamic Island, 3D tilt, live paired picture-style stage, and interactive tap-a-phrase caption).
+- `src/index.css`: Added warm volumetric radial backdrop mesh, `.card-3d` multi-layer depth shadows, `.btn-3d` tactile bevelled 3D buttons, and frosted glass sticky header.
